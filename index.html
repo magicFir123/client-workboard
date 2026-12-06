@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>客户经理工作看板</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="workbook.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div><p id="day"></p><h1>客户经理工作看板</h1></div>
+  <div class="actions">
+    <button id="pick" type="button">选择工作簿</button>
+    <button id="refresh" type="button" disabled>刷新</button>
+    <input id="file" type="file" accept=".xlsx" hidden>
+  </div>
+</header>
+<p id="source" role="status">选择现有的《客户经理工作台.xlsx》。文件由浏览器本地读取。</p>
+<section class="summary" aria-label="待办概览">
+  <a class="overdue" href="#overdue"><span>逾期</span><strong id="n-overdue">—</strong></a>
+  <a class="today" href="#today"><span>今天</span><strong id="n-today">—</strong></a>
+  <a class="week" href="#week"><span>未来 7 天</span><strong id="n-week">—</strong></a>
+  <a class="review" href="#review"><span>待核实</span><strong id="n-review">—</strong></a>
+</section>
+<section class="controls" aria-label="筛选">
+ <label for="business">业务类型</label>
+ <select id="business" disabled><option value="">全部业务</option></select>
+</section>
+<div id="lists"></div>
+</main>
+</body>
+</html>
